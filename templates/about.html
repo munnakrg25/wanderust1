@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<section class="about">
+    <h2>What We Did in This Project</h2>
+    <p>
+      We designed and developed a web application using HTML, CSS, Django, and SQLite3.
+We worked on both frontend and backend development, created responsive web pages, and implemented core functionalities using Django.
+We also designed the database using SQLite3 and connected it with Django to store and manage project data efficiently.
+As a team, we collaborated on planning, development, testing, and debugging to ensure smooth functionality of the application.
+    </p>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+    <h2>Meet the Team</h2>
+
+    <div class="team-container">
+
+        <div class="team-card">
+            <img src="{% static 'images/munna.jpg' %}">
+            <h3>Munna Kumar</h3>
+            <p>Team Leader</p>
+        </div>
+
+        <div class="team-card">
+            <img src="{% static 'images/jaipur.jpeg' %}">
+            <h3>Uttam Kumar</h3>
+            <p>Team Member</p>
+        </div>
+
+         <div class="team-card">
+            <img src="{% static 'images/jaipur.jpeg' %}">
+            <h3>Kuldeep Kumar</h3>
+            <p>Team Member</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

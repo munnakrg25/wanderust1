@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<section class='hero'>
+    <h2>Explore the World with WanderLust</h2>
+    <h3>Plan your perfect trips, discover hidden places, and travel without limits!</h3>
+    <a href="/destinations" class="cta-btn">Explore Our Destinations </a>
+</section>
+
+<section class='projects'>
+    <h2>Explore Popular Destinations</h2>
+    <div class="project-grid">
+        <div class="project-card">
+            <img src="{% static 'images/tajmahal.jpeg' %}" alt="Project 1">
+            <h3>Taj Mahal, Agra</h3>
+            <p>One of the Seven Wonders of the World, the Taj Mahal is a timeless symbol of love and architectural brilliance, drawing visitors from across the globe.</p>
+        </div>
+        <div class="project-card">
+            <img src="{% static 'images/jaipur.jpeg' %}" alt="Project 2">
+            <h3>Jaipur</h3>
+            <p>The Pink City of India is known for its royal palaces, colorful bazaars, and rich cultural heritage that reflects India’s glorious past.</p>
+        </div>
+        <div class="project-card">
+            <img src="{% static 'images/kerala.jpg' %}" alt="Project 3">
+            <h3>Kerala</h3>
+            <p>Experience tranquil backwaters, lush greenery, and rejuvenating Ayurveda treatments in one of India’s most peaceful destinations.</p>
+        </div>
+           <div class="project-card">
+            <img src="{% static 'images/varanasi.jpg' %}" alt="Project 3">
+            <h3>Varanasi Ghats</h3>
+            <p>One of the oldest living cities in the world, the Ghats of Varanasi line the sacred River Ganga and offer a deeply spiritual experience.</p>
+        </div>
+           <div class="project-card">
+            <img src="{% static 'images/kathmandu.jpeg' %}" alt="Project 3">
+            <h3>Kathmandu, Nepal</h3>
+            <p> A vibrant city rich in ancient temples, spiritual heritage, and Himalayan charm—Kathmandu offers a unique blend of culture, history, and breathtaking mountain vibes.</p>
+        </div>
+           <div class="project-card">
+            <img src="{% static 'images/kashmir.jpg' %}" alt="Project 3">
+            <h3>Kashmir, India</h3>
+            <p>A paradise on earth known for its snow-capped mountains, serene lakes, and lush valleys—Kashmir offers breathtaking natural beauty and unforgettable experiences year-round.</p>
+        </div>
+    </div>
+    </div>
+</section>
+{% endblock %}

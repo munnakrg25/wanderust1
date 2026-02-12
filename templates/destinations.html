@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<h1 style="text-align:center;"> Visits Destinations</h1>
+<p style="text-align:center; text:bold">Discover the most sought-after travel destinations around the world.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(400px,1fr)); gap:20px; padding:30px;">
+
+{% for dest in destinations %}
+    <div style="border:1px solid #ccc; border-radius:10px; overflow:hidden;">
+        
+        <img src="{{ dest.image.url }}" style="width:100%; height:180px; object-fit:cover;">
+        <div style="padding:15px;">
+            <h3>{{ dest.city_name }}</h3>
+            <p>{{ dest.description|truncatewords:20 }}</p>
+            {% comment %} <p><b>Price:</b> ₹{{ dest.price }}</p> {% endcomment %}
+            <p><b>Duration:</b> {{ dest.duration }} Days</p>
+            <a href="{% url 'services_page' %}" style="display:inline-block; padding:8px 15px; background:#007bff; color:#fff; border-radius:5px; text-decoration:none;">
+                Services
+            </a>
+
+            
+        </div>
+
+    </div>
+{% endfor %}
+
+</div>
+
+{% endblock %}
+
+
+

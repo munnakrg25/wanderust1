@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<h1 style="text-align:center;">Available Services</h1>
+<p style="text-align:center;">Choose from the best travel services we offer.</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(400px,1fr)); gap:20px; padding:30px;">
+
+{% for service in services %}
+    <div style="border:1px solid #ccc; border-radius:10px; overflow:hidden; padding:15px;">
+        <h3>{{ service.name }}</h3>
+        <p><b>Destination:</b> {{ service.destination.city_name }}</p>
+        <p>{{ service.description|truncatewords:25 }}</p>
+        <p><b>Price:</b> ₹{{ service.price }}</p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'book_service' service.id %}" style="display:inline-block; padding:8px 15px; background:#007bff; color:#fff; border-radius:5px; text-decoration:none;">
+                Book Service
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" style="display:inline-block; padding:8px 15px; background:#007bff; color:#fff; border-radius:5px; text-decoration:none;">
+                Login to Book
+            </a>
+        {% endif %}
+    </div>
+{% empty %}
+    <p>No services available.</p>
+{% endfor %}
+
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+    <a href="{% url 'destinations_list' %}" style="padding:8px 15px; background:#6c757d; color:#fff; border-radius:5px; text-decoration:none;">
+        Back to Destinations
+    </a>
+</div>
+
+{% endblock %}
+
